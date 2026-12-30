@@ -1,7 +1,7 @@
 import React from 'react'
 import './Navbar.css'
 
-const resumeUrl = `${process.env.PUBLIC_URL}/Ganesh%20Raaj%20Resume%202%2B.pdf`
+const resumeUrl = `${process.env.PUBLIC_URL}/Ganesh%20Raaj%20Resume.pdf`
 
 const navLinks = [
   { label: 'About',      href: '#about' },
