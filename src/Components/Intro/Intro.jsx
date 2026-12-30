@@ -4,6 +4,13 @@ import Certifications from '../Certifications/Certifications'
 
 const Intro = () => {
   const [showCerts, setShowCerts] = useState(false)
+  const [quoteLanguage, setQuoteLanguage] = useState('ta')
+
+  const isTamil = quoteLanguage === 'ta'
+
+  const toggleQuoteLanguage = () => {
+    setQuoteLanguage((prev) => (prev === 'ta' ? 'en' : 'ta'))
+  }
 
   return (
     <div className="intro">
@@ -28,6 +35,7 @@ const Intro = () => {
         </div>
       </div>
 
+      {/* RIGHT SECTION */}
       <div className="intro-right">
         <div className="blobs">
           <svg className="pic2-svg" viewBox="0 0 1000 1000" xmlns="http://www.w3.org/2000/svg">
@@ -50,10 +58,42 @@ const Intro = () => {
             </g>
           </svg>
         </div>
-        <div className="i-r-text">
-          <span>“It's through mistakes that you actually can grow. You have to get bad in order to get good.”</span>
-          <span>-PAULA SCHER</span>
-        </div>
+
+        {/* INTERACTIVE THIRUKKURAL */}
+        <button
+          type="button"
+          className="i-r-text"
+          onClick={toggleQuoteLanguage}
+          aria-label={`Switch quote to ${isTamil ? 'English' : 'Tamil'}`}
+          title={`Click to view in ${isTamil ? 'English' : 'Tamil'}`}
+        >
+
+          <blockquote
+            className="quote-text"
+            lang={quoteLanguage}
+          >
+            {isTamil ? (
+              <>
+                “தெய்வத்தான் ஆகாதெனினும் முயற்சிதன்
+                <br />
+                மெய்வருத்தக் கூலி தரும்.”
+              </>
+            ) : (
+              <>
+                “Even when destiny does not favour you,
+                sincere effort will reward your hard work.”
+              </>
+            )}
+          </blockquote>
+
+          <p
+            className="quote-author"
+            lang={quoteLanguage}
+          >
+            {isTamil ? 'திருவள்ளுவர்' : 'Thiruvalluvar'}
+          </p>
+        </button>
+
       </div>
     </div>
   )

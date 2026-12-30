@@ -2,7 +2,7 @@
   display: flex;
   height: 80vh;
   background-color: white;
-  padding: 50px 80px;
+  padding: 0px 80px 80px 80px;
   gap: 20px;
 }
 
@@ -96,6 +96,7 @@
   position: relative;
   width: 420px;
   height: 420px;
+  flex-shrink: 0;
 }
 
 .pic2-svg {
@@ -115,26 +116,60 @@
   left: 0;
 }
 
+/* Interactive Thirukkural */
 .i-r-text {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
   max-width: 300px;
   gap: 6px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+  transition: transform 0.25s ease, text-shadow 0.25s ease;
 }
 
-.i-r-text span:first-child {
+.i-r-text:hover {
+  position: relative;
+  z-index: 1;
+  transform: translateY(-8px) scale(1.03);
+  text-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+}
+
+.i-r-text:focus-visible {
+  outline: 2px solid #8773ee;
+  outline-offset: 6px;
+}
+
+/* Thirukkural quotation */
+.quote-text {
+  margin: 0;
   font-size: 14px;
   color: #555;
   font-style: italic;
   line-height: 1.6;
 }
 
-.i-r-text span:last-child {
+/* Thiruvalluvar */
+.quote-author {
+  margin: 8px 0 0;
   font-size: 13px;
   font-weight: 600;
+  font-style: normal;
   color: #333;
+}
+
+/* Thirukkural reference */
+.quote-reference {
+  display: block;
+  margin-top: 2px;
+  font-size: 12px;
+  font-style: normal;
+  color: #888;
 }
 
 /* Tablet */
@@ -143,9 +178,11 @@
     padding: 40px 40px;
     height: auto;
   }
+
   .i-l-text span:not(.i-hello):not(.i-desc) {
     font-size: 50px;
   }
+
   .blobs {
     width: 340px;
     height: 340px;
@@ -159,22 +196,27 @@
     padding: 40px 24px;
     height: auto;
   }
+
   .i-hello {
     position: static;
     transform: none;
     margin-bottom: 8px;
   }
+
   .i-l-text span:not(.i-hello):not(.i-desc) {
     font-size: 40px;
   }
+
   .i-desc {
     font-size: 14px;
     max-width: 100%;
   }
+
   .blobs {
     width: 260px;
     height: 260px;
   }
+
   .i-r-text {
     max-width: 100%;
   }
@@ -185,16 +227,30 @@
   .intro {
     padding: 30px 16px;
   }
+
   .i-l-text span:not(.i-hello):not(.i-desc) {
     font-size: 30px;
   }
+
   .blobs {
     width: 200px;
     height: 200px;
   }
+
   .button-i-btntalk,
   .button-i-btnproject {
     padding: 12px 20px;
     font-size: 13px;
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .i-r-text {
+    transition: none;
+  }
+
+  .i-r-text:hover {
+    transform: none;
   }
 }
